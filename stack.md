@@ -49,24 +49,28 @@ In BlueSky, commands that come from scenario files, from the command line, or fr
 Type|Resulting value|description
 ----|---------------|-----------
 txt |Upper-case string|The most basic argument type. No parsing is performed.<br>最基本的参数类型。不进行解析。
-string|Case-sensitive string of all arguments|Special case: arguments are not parsed separately. Instead the whole argument string is passed as a whole to the function. Used, for instance, for the ECHO command.
-float|Floating-point value|Basic numerical (floating-point) values.
+string|Case-sensitive string of all arguments|Special case: arguments are not parsed separately. Instead the whole argument string is passed as a whole to the function. Used, for instance, for the ECHO command.<br>特殊情况：参数不被单独解析。相反，整个参数字符串被作为一个整体传递给函数。例如，用于ECHO命令。
+float|Floating-point value|Basic numerical (floating-point) values.<br>基本数字（浮点）值。
 int|Integer value|Basic numerical (integer) values.
 bool/onoff|Boolean|Basic boolean (true/false) value. Parses True/False, ON/OFF, Yes/No, 1/0.
-acid|Aircraft index| Parses an aircraft callsign, returns its index in the Traffic attribute vectors.
-wpinroute|string|Looks for a waypoint in the route of the currently addressed aircraft (most often this aircraft is also referenced explicitly in the same function).
-wpt|string|Returns a formatted waypoint name, based on a number of possible position arguments. See _latlon_ for possible position inputs.
-latlon|(lat,lon) float vector|Parses a number of position arguments.<br>Valid position texts with examples: <br>**lat/lon**: N52.12,E004.23,N52'14'12',E004'23'10 <br>**navaid/fix**: SPY,OA,SUGOL <br>**airport**: EHAM <br>**runway**: EHAM/RW06 LFPG/RWY23 <br>**callsign**: KL204
-spd|speed in m/s (float)|Parses speed inputs, automatically distinguishing between mach and knots.
-vspd|Vertical speed in m/s (float)|Parses vertical speed, and converts from FPM to m/s.
-alt|Altitude in meters (float)|Parses altitude, accepts feet and flight levels (e.g., FL300).
-hdg|Heading in degrees (float)|Parses heading. Accepts true (090T) and magnetic (120M).
-time|Time in seconds (float)|Parses time. Accepts seconds, or time notation (12:30:00).
+acid|Aircraft index| Parses an aircraft callsign, returns its index in the Traffic attribute vectors.<br>解析一个飞机呼号，返回其在交通属性向量中的索引。
+wpinroute|string|Looks for a waypoint in the route of the currently addressed aircraft (most often this aircraft is also referenced explicitly in the same function).<br>在当前寻址的飞机的航线中寻找一个航点（最常见的是这个飞机也在同一个函数中被明确引用）。
+wpt|string|Returns a formatted waypoint name, based on a number of possible position arguments. See _latlon_ for possible position inputs.<br>根据一些可能的位置参数，返回一个格式化的航点名称。可能的位置输入见latlon。
+latlon|(lat,lon) float vector|Parses a number of position arguments.<br>解析若干位置参数。<br>Valid position texts with examples: <br>**lat/lon**: N52.12,E004.23,N52'14'12',E004'23'10 <br>**navaid/fix**: SPY,OA,SUGOL <br>**airport**: EHAM <br>**runway**: EHAM/RW06 LFPG/RWY23 <br>**callsign**: KL204
+spd|speed in m/s (float)|Parses speed inputs, automatically distinguishing between mach and knots.<br>解析速度输入，自动区分马赫和节数。
+vspd|Vertical speed in m/s (float)|Parses vertical speed, and converts from FPM to m/s.<br>解析垂直速度，并从FPM转换为m/s。
+alt|Altitude in meters (float)|Parses altitude, accepts feet and flight levels (e.g., FL300).<br>解析高度，接受英尺和飞行等级（如FL300）。
+hdg|Heading in degrees (float)|Parses heading. Accepts true (090T) and magnetic (120M).<br>解析航向。接受真实（090T）和磁性（120M）。
+time|Time in seconds (float)|Parses time. Accepts seconds, or time notation (12:30:00).<br>解析时间。接受秒，或时间符号（12:30:00）。
 
 If you need to parse an argument whose type is not listed here, either use the `'txt'` type and parse it yourself, or propose a new argument type for the stack.
 
-### FUNCTION_REFERENCE:
+如果你需要解析一个其类型没有在这里列出的参数，要么使用'txt'类型并自己解析它，要么为堆栈提出一个新的参数类型。
+
+### FUNCTION_REFERENCE:函数引用
 A reference to the function that should be called as a result of the stacked command. This can a top-level function of a module, but also a member function of an object. Remember that in python, functions are also objects, and can be passed around just like regular objects, so in the above `ALT` example, the following would work:
+
+一个对函数的引用，该函数应作为堆叠命令的结果被调用。这可以是一个模块的顶级函数，但也可以是一个对象的成员函数。记住，在 python 中，函数也是对象，可以像普通对象一样被传递，所以在上面的 ALT 例子中，下面的方法也可以。
 
 ```python
 class AutoPilot:
@@ -92,8 +96,12 @@ This is a more elaborate help text to the function.
 ### get_scenname()
 This function returns the name of the currently running scenario. This corresponds either to the name given by the [[SCEN]] command, or otherwise the filename of the scenario that was loaded.
 
+该函数返回当前运行的场景的名称。这与SCEN命令给出的名称相对应，或者与被加载的场景的文件名相对应。
+
 ### stack(cmdline)
 Stack a TrafScript command given by `cmdline`. For example:
+
+叠加一个由cmdline给出的TrafScript命令。比如说。
 
 ```python
 from bluesky import stack
