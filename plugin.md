@@ -18,6 +18,8 @@ Inside a plugin you have direct access to the [[Traffic]], [[Simulation]], [[Scr
 
 ## Using existing plugins
 To be able to use a plugin in BlueSky, put it in your `plugins` directory (in the bluesky root folder when you run BlueSky from source, or in `$home/bluesky/plugins` when you run a packaged version of BlueSky). On startup, BlueSky automatically detects the available plugins in this folder. You can enable a plugin from the BlueSky command line using the [[PLUGINS]] command. If you want to automatically load particular plugins on startup add the following to your bluesky settings file (settings.cfg, situated either in the bluesky root folder when you run from source, or in `$home/bluesky`):
+
+为了能够在BlueSky中使用一个插件，请把它放在你的插件目录下（当你从源码运行BlueSky时，在bluesky根目录下，或者当你运行BlueSky的打包版本时，在$home/bluesky/plugins）。启动时，BlueSky会自动检测此文件夹中的可用插件。你可以在BlueSky命令行中使用PLUGINS命令启用一个插件。如果你想在启动时自动加载特定的插件，请在你的bluesky设置文件（settings.cfg，位于从源码运行时的bluesky根目录下，或位于$home/bluesky）中添加以下内容。
 ```python
 enabled_plugins = ['plugin1', 'plugin2', ..., 'pluginn']
 ```
