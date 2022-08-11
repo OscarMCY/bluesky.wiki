@@ -9,6 +9,7 @@ Stack commands can come from four sources:
 
 ## Construction of functions in the stack
 By default, the stack contains a [[large list|Command Reference]] of functions. In addition, more functions can be added to the stack from [[BlueSky plugins|plugin]]. All of these functions are stored in a dictionary, following the following format:
+
 默认情况下，堆栈包含一个大的函数列表。此外，更多的函数可以从BlueSky插件中添加到栈中。所有这些函数都存储在一个字典里，格式如下。
 
     NAME : [USAGE_TEXT, ARGUMENT_TYPES, FUNCTION_REFERENCE, HELP_TEXT]
@@ -28,6 +29,8 @@ For a simple function such as the [[ALT]] command, this becomes:
 
 ### NAME and USAGE_TEXT:
 The name and usage text together describe briefly in an understandable form how to use the function. In the `ALT` example, the name of the function is _ALT_, and it should be called with at least an aircraft callsign and an altitude, and optionally also a vertical speed (optional because it is indicated between square brackets).
+
+名称和使用文本一起以可理解的形式简要描述了如何使用该函数。在ALT的例子中，函数的名称是ALT，在调用它的时候，至少要有一个飞机呼号和一个高度，还可以选择一个垂直速度（可选，因为它在方括号中表示）。
 
 ### ARGUMENT_TYPES
 In BlueSky, commands that come from scenario files, from the command line, or from the network, are formatted in plain text. The Stack decodes these plain-text arguments into the required function arguments, but of course it needs to know what to expect for each argument. This is indicated for each stack function in the ARGUMENT_TYPES string. This string is a comma-separated list of data types, corresponding to each of the function's expected arguments. In addition, arguments can be made optional when enclosed in square brackets, and alternative types can be indicated with a slash ('/'). In the `ALT` example above, the first two arguments are mandatory, and the third is optional. The table below describes the argument types recognised by the BlueSky stack.
