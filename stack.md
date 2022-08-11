@@ -1,4 +1,4 @@
-# The stack module
+# The stack module 命令堆栈模块
 BlueSky gives complete control over the simulation through its own 'scripting language' called [TrafScript](https://www.researchgate.net/profile/Jacco_Hoekstra2/publication/304490055_BlueSky_ATC_Simulator_Project_an_Open_Data_and_Open_Source_Approach/links/5771118408ae6219474a345d.pdf). The stack is the module that parses these commands. A complete list of built-in stack commands can be found [[here|Command Reference]].
 
 蓝天公司通过自己的 "脚本语言"（TrafScript）对模拟进行完全控制。堆栈是解析这些命令的模块。完整的内置堆栈命令列表可以在这里找到。
