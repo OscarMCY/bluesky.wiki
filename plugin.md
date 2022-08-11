@@ -1,12 +1,20 @@
 # BlueSky plugins
 The easiest way to extend BlueSky is to create a self-contained plugin. In BlueSky, a plugin can:
 
+扩展BlueSky的最简单方法是创建一个独立的插件。在BlueSky，一个插件可以。
+
 - Add new commands to the [[command stack|stack]], in addition to the [[standard commands|Command Reference]].
+除了标准命令外，在命令栈中添加新的命令。
 - Define [new per-aircraft states](#adding-new-traffic-states-in-your-plugin).
+定义新的每架飞机的状态。
 - Define functions that are [periodically called by the simulation](#periodically-timed-functions).
+定义模拟程序周期性调用的函数。
 - Re-implement parts of BlueSky by [subclassing BlueSky classes](#subclassing-bluesky-core-implementations).
+通过子类化BlueSky类来重新实现BlueSky的部分功能。
 
 Inside a plugin you have direct access to the [[Traffic]], [[Simulation]], [[Screen]], and [[Navdb]] simulation objects. In a plugin, you can also import the [[stack]] module to interact with the simulation by stacking commands, import [[settings]] to get access to application-wide settings (and add your own, plugin-specific settings), and import [[tools]] to get access to BlueSky tools such as aerodynamic functions, geographic functions, datalogging, networking, and more. The example below is also available in the `plugins` folder in the BlueSky distribution, and [here](https://github.com/ProfHoekstra/bluesky/blob/master/plugins/example.py).
+
+在一个插件中，你可以直接访问交通、模拟、屏幕和Navdb模拟对象。在一个插件中，你还可以导入堆栈模块，通过堆栈命令与模拟进行交互，导入设置以获得对整个应用程序的设置（并添加你自己的、针对插件的设置），导入工具以获得对BlueSky工具的访问，如空气动力学功能、地理功能、数据记录、网络等。下面的例子也可以在BlueSky发行的插件文件夹中找到，还有这里。
 
 ## Using existing plugins
 To be able to use a plugin in BlueSky, put it in your `plugins` directory (in the bluesky root folder when you run BlueSky from source, or in `$home/bluesky/plugins` when you run a packaged version of BlueSky). On startup, BlueSky automatically detects the available plugins in this folder. You can enable a plugin from the BlueSky command line using the [[PLUGINS]] command. If you want to automatically load particular plugins on startup add the following to your bluesky settings file (settings.cfg, situated either in the bluesky root folder when you run from source, or in `$home/bluesky`):
