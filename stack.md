@@ -5,16 +5,16 @@ BlueSky gives complete control over the simulation through its own 'scripting la
 
 Stack commands can come from four sources:
 * From scenario files. These consist of a time-stamped list of TrafScript commands, which together can be run as a complete scenario.
-* 来自场景文件。这些文件由带有时间戳的TrafScript命令列表组成，它们可以作为一个完整的场景运行。
+来自场景文件。这些文件由带有时间戳的TrafScript命令列表组成，它们可以作为一个完整的场景运行。
 
 * From network communication to/from BlueSky. BlueSky can be connected over TCP to send it simulation commands. See for an example [[here|Connecting external applications to BlueSky]].
-* 从网络通信到/从BlueSky。BlueSky可以通过TCP连接，向它发送模拟命令。请看这里的一个例子。
+从网络通信到/从BlueSky。BlueSky可以通过TCP连接，向它发送模拟命令。请看这里的一个例子。
 
 * Directly from the interface. The BlueSky interface has a command line, that can be used to interact with the simulation using TrafScript commands.
-* 直接从界面上操作。BlueSky界面有一个命令行，可以使用TrafScript命令与模拟进行交互。
+直接从界面上操作。BlueSky界面有一个命令行，可以使用TrafScript命令与模拟进行交互。
 
 * From inside a plugin, using the `stack()` function defined below.
-* 从一个插件内部，使用下面定义的stack()函数。
+从一个插件内部，使用下面定义的stack()函数。
 
 ## Construction of functions in the stack
 By default, the stack contains a [[large list|Command Reference]] of functions. In addition, more functions can be added to the stack from [[BlueSky plugins|plugin]]. All of these functions are stored in a dictionary, following the following format:
